@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>YaadRakho App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="ad">
+            <h2>YaadRakho – Daily Task App</h2>
+            
+    <input id="taskInput" type="text" placeholder="Enter your task...">
+    <br>
+    <br>
+    <button onclick="addTask()">Add Task</button>
+    <h2>Your Tasks</h2>
+    
+
+    <div class="hariom">
+    <input id="output" type="text" placeholder="1. your task">
+    <input id="taskInput" type="text" placeholder="2. your task">
+     <input id="output" type="text" placeholder="3. your task">
+      <input id="output" type="text" placeholder="4. your task">
+    </div>
+
+    </div>
+    <ul id="taskList"></ul>
+
+    <script>
+        function addTask() {
+            let task = document.getElementById('taskInput').value;
+            if(task.trim() === "") return;
+
+            window.external.invoke(task);  // send to C++
+            document.getElementById('taskInput').value = "";
+        }
+window.addEventListener('load',function(){
+    console.log('page load')
+})
+    </script>
+</body>
+</html>
